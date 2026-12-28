@@ -8,7 +8,20 @@ function show(i){
   cap.textContent=(at+1)+' of '+items.length+'. '+b.closest('figure').querySelector('figcaption').textContent.replace(/\s+/g,' ').trim();
   new Image().src=items[(at+1)%items.length].dataset.full;
 }
-items.forEach(function(b,i){b.addEventListener('click',function(){show(i);v.showModal()})});
+/* The photograph grows out of its place in the grid where the browser can do it */
+var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function open(i){
+  var t=items[i].querySelector('img');
+  if(!document.startViewTransition||calm){show(i);v.showModal();return}
+  t.style.viewTransitionName='photo';
+  var full=new Image();full.src=items[i].dataset.full;
+  var go=function(){
+    document.startViewTransition(function(){t.style.viewTransitionName='';show(i);v.showModal();img.style.viewTransitionName='photo'}).finished.finally(function(){img.style.viewTransitionName=''});
+  };
+  /* wait briefly for the large file so the change lands on a loaded picture */
+  Promise.race([full.decode().catch(function(){}),new Promise(function(r){setTimeout(r,500)})]).then(go);
+}
+items.forEach(function(b,i){b.addEventListener('click',function(){open(i)})});
 v.querySelector('[data-prev]').addEventListener('click',function(){show(at-1)});
 v.querySelector('[data-next]').addEventListener('click',function(){show(at+1)});
 v.querySelector('[data-x]').addEventListener('click',function(){v.close()});

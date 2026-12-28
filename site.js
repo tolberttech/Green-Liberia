@@ -108,6 +108,26 @@ $$('[data-copy-link]').forEach(function(b){
   });
 });
 
+/* Read a guide aloud with the device's own voice */
+if('speechSynthesis' in window&&window.SpeechSynthesisUtterance){
+  var talking=null;
+  var quiet=function(){if(!talking)return;var t=talking;talking=null;speechSynthesis.cancel();t.textContent='Listen to this guide';t.removeAttribute('aria-pressed')};
+  $$('[data-listen]').forEach(function(b){
+    b.hidden=false;
+    b.addEventListener('click',function(){
+      if(talking===b)return quiet();
+      quiet();
+      var g=b.closest('.guide'),parts=[$('summary h2',g).textContent+'.'];
+      $$('.guide-in h3, .guide-in p:not(.source), .guide-in li',g).forEach(function(n){var t=n.textContent.trim();parts.push(/[.?!]$/.test(t)?t:t+'.')});
+      talking=b;b.setAttribute('aria-pressed','true');b.innerHTML='<span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Stop';
+      /* one utterance per sentence group: long ones are cut off by some browsers */
+      parts.forEach(function(t,i){var u=new SpeechSynthesisUtterance(t);u.lang='en';u.rate=.95;if(i===parts.length-1)u.onend=function(){if(talking===b)quiet()};u.onerror=function(){if(talking===b)quiet()};speechSynthesis.speak(u)});
+    });
+  });
+  $$('.guide').forEach(function(g){g.addEventListener('toggle',function(){if(!g.open&&talking&&g.contains(talking))quiet()})});
+  addEventListener('pagehide',quiet);
+}
+
 /* Offline */
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register(base+'sw.js').catch(function(){});
 var bar;

@@ -17,7 +17,7 @@ The website of VGL Media, Monrovia. Plain HTML, CSS and JavaScript with no build
 | `contact.html` | Contact details and message form |
 | `privacy.html`, `404.html` | Privacy, and the page shown for a wrong address |
 
-`styles.css` and `site.js` are shared by every page. `action.js`, `contact.js` and `gallery.js` belong to one page each. `sw.js` keeps visited pages readable offline.
+`styles.css`, `site.js` and `motion.js` are shared by every page. `action.js`, `contact.js` and `gallery.js` belong to one page each. `sw.js` keeps visited pages readable offline.
 
 ## Publish
 Actions > **Publish VGL Media website** > Run workflow. It is manual so that content can be reviewed first. The workflow copies every page and asset, and stops if any internal link is broken. To run the same check yourself: `python3 .github/check_links.py .`
@@ -36,6 +36,12 @@ Actions > **Publish VGL Media website** > Run workflow. It is manual so that con
 - Headlines use Archivo at a condensed width, text uses Archivo regular. Both are served from this site (SIL Open Font License).
 - The `cut-*.webp` files are people cut out of VGL photographs and placed on plain color. The people themselves are not altered. In `cut-sweep`, a partly hidden person in the background is left out.
 - Every photograph on the site shows a real VGL activity. Stock pictures and one digitally altered picture were removed in the redesign.
+
+## Motion
+- `motion.js` runs the header color change, the home page story, the voice trace, and the step and sum sequences. The rest is CSS in the block marked "Motion".
+- Every page is complete without it. Visitors who ask their device for reduced motion get a still page, with the story as three ordinary photographs.
+- **Home page story:** each `<figure>` in the `story` section has a `data-min` value, the camera time in minutes after midnight (9:34 is 574). The times are read from the stamps on the photographs, so use real ones when changing it.
+- The voice trace runs for under five seconds and then rests, so nothing moves without end.
 
 ## Content notes
 - Organization text comes from the VGL profile (`PROFILE Voices for a Green Liberia.docx`).
