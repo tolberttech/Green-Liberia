@@ -1,34 +1,122 @@
+/* Shared behaviour: menu, search, click-to-load embeds, offline support. */
 (function(){
-if(!window.IntersectionObserver||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-var sel='.section-head,.card,.work-card,.area,.feature,.next-card,.channel-card,.video-card,'+
-'.gallery-grid figure,.routes a,.stake-grid>div,.facts>div,.purpose-grid article,.approach-list li,'+
-'.ph-art,.ph-index,.purpose-pair>div,'+
-'.partnership,.newsnote,.contact-brief,.form-panel,.embed,.hero-image,.underhero,.equation-row,.areas,.lost-grid a';
-var els=[].slice.call(document.querySelectorAll(sel));
-// stagger siblings so a grid resolves as a run rather than all at once
-var groups={};
-els.forEach(function(el){
-  var k=el.parentNode&&el.parentNode!==document.body?(el.parentNode.className||'p')+el.parentNode.children.length:'x';
-  (groups[k]=groups[k]||[]).push(el);
+'use strict';
+var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return [].slice.call((r||document).querySelectorAll(s))};
+var base=new URL('.',document.currentScript.src).href;
+
+/* Menu */
+var menu=$('.menu'),nav=$('.nav');
+if(menu&&nav){
+  var setMenu=function(open){menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)};
+  menu.addEventListener('click',function(){setMenu(menu.getAttribute('aria-expanded')!=='true')});
+  nav.addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
+  document.addEventListener('click',function(e){if(!e.target.closest('.head'))setMenu(false)});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);menu.focus()}});
+}
+
+/* Search. Titles and keywords only; nothing leaves the page. */
+var INDEX=[
+['Who we are','about.html','Vision, mission, founder and organization facts','about history registered monrovia'],
+['Our ten objectives','about.html#objectives','What VGL Media was founded to do','goals aims commitments'],
+['Rufus Divine Carneh Jr.','about.html#founder','Founder and Executive Director','leader team director'],
+['Our work','work.html','Six areas, from journalism to advocacy','services programs journalism digital youth'],
+['How a clean-up becomes change','work.html#model','The six-step community model','approach awareness accountability documentation'],
+['The Environmental Hour','environmental-hour.html','Our environmental radio program','radio show broadcast listen love fm studio'],
+['Come on the program','environmental-hour.html#take-part','Be a guest or suggest a subject','guest interview expert speak'],
+['Broadcast schedule','environmental-hour.html#schedule','Ask when the program airs','time day when air'],
+['Newsroom','newsroom.html','Broadcasts, campaigns and documented action','news videos stories press youtube facebook'],
+['Gallery','gallery.html','Photographs from VGL clean-ups','photos pictures images'],
+['Partner with us','partners.html','How institutions and businesses work with VGL','sponsor donate support fund ngo government company'],
+['Contact','contact.html','Phone, email and office address','call telephone whatsapp address location sinkor'],
+['Send a story idea','contact.html?topic=story#write','Tell us about an issue where you live','report tip news'],
+['Volunteer','contact.html?topic=volunteer#write','Offer your time and skills','join youth help'],
+['Make a pledge card','action.html#pledge','Choose a pledge and share it as a picture','share picture whatsapp promise'],
+['Plan a clean-up','action.html#clean-up','Work out tools, roles and timing','planner checklist tools community sanitation'],
+['Waste management','issues.html#waste','Issue guide','garbage dirt trash dump rubbish collection'],
+['Flooding','issues.html#flooding','Issue guide','rain drain drainage water'],
+['Plastic pollution','issues.html#plastic','Issue guide','bags bottles single-use'],
+['Sanitation','issues.html#sanitation','Issue guide','toilet latrine hygiene water wash'],
+['Climate change','issues.html#climate','Issue guide','weather heat emissions ndc'],
+['Coastal erosion','issues.html#coast','Issue guide','sea beach west point sand mining'],
+['Biodiversity','issues.html#biodiversity','Issue guide','forest sapo wildlife hippo animals trees'],
+['Mangrove protection','issues.html#mangroves','Issue guide','wetland mesurado marshall swamp fish'],
+['Environmental health','issues.html#health','Issue guide','smoke burning mosquito malaria disease'],
+['Sustainable development','issues.html#development','Issue guide','energy solar jobs economy'],
+['Privacy','privacy.html','What this website does and does not collect','data cookies']];
+var dlg,input,list;
+function results(q){
+  var words=q.toLowerCase().split(/\s+/).filter(Boolean);
+  var hits=INDEX.map(function(r){
+    var t=r[0].toLowerCase(),all=(r[0]+' '+r[2]+' '+r[3]).toLowerCase(),score=0;
+    if(!words.every(function(w){return all.indexOf(w)>-1}))return null;
+    words.forEach(function(w){score+=t.indexOf(w)===0?3:t.indexOf(w)>-1?2:1});
+    return [score,r];
+  }).filter(Boolean);
+  if(words.length)hits.sort(function(a,b){return b[0]-a[0]});
+  list.textContent='';
+  hits.slice(0,words.length?8:6).forEach(function(h){
+    var li=document.createElement('li'),a=document.createElement('a'),b=document.createElement('b'),s=document.createElement('span');
+    a.href=base+h[1][1];b.textContent=h[1][0];s.textContent=h[1][2];a.append(b,s);li.append(a);list.append(li);
+  });
+  $('.none',dlg).textContent=hits.length?'':'Nothing matches that. Try a shorter word, such as “flood” or “radio”.';
+}
+function openSearch(){
+  if(!dlg){
+    dlg=document.createElement('dialog');dlg.className='find';dlg.setAttribute('aria-label','Search this website');
+    dlg.innerHTML='<form role="search"><label class="sr" for="find-q">Search this website</label><input id="find-q" type="search" autocomplete="off" placeholder="Search pages and issues"><button type="button" class="btn line" data-x>Close</button></form><ul></ul><p class="none" role="status"></p>';
+    document.body.append(dlg);input=$('input',dlg);list=$('ul',dlg);
+    input.addEventListener('input',function(){results(input.value)});
+    $('form',dlg).addEventListener('submit',function(e){e.preventDefault();var a=$('a',list);if(a&&input.value.trim())a.click()});
+    dlg.addEventListener('click',function(e){if(e.target===dlg||e.target.closest('a,[data-x]'))dlg.close()});
+    dlg.addEventListener('keydown',function(e){
+      if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;
+      var f=[input].concat($$('a',list)),i=f.indexOf(document.activeElement);e.preventDefault();
+      f[(i+(e.key==='ArrowDown'?1:f.length-1))%f.length].focus();
+    });
+  }
+  input.value='';results('');if(!dlg.open)dlg.showModal();input.focus();
+}
+$$('[data-search]').forEach(function(b){b.hidden=false;b.addEventListener('click',openSearch)});
+document.addEventListener('keydown',function(e){
+  if(e.ctrlKey||e.metaKey||e.altKey||e.key!=='/'||$('dialog[open]')||/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))return;
+  e.preventDefault();openSearch();
 });
-Object.keys(groups).forEach(function(k){
-  groups[k].forEach(function(el,i){ if(groups[k].length>1&&i<6) el.style.setProperty('--d',(i*70)+'ms'); });
+
+/* Embeds load only when asked for */
+$$('[data-embed]').forEach(function(box){
+  var b=$('button',box);if(!b)return;
+  b.addEventListener('click',function(){
+    var f=document.createElement('iframe');
+    f.src=box.dataset.embed;f.title=box.dataset.title;f.allow='encrypted-media; picture-in-picture; web-share; fullscreen';
+    f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+    box.classList.add('on');box.replaceChildren(f);f.focus();
+  });
 });
-document.documentElement.dataset.rev='1';
-var io=new IntersectionObserver(function(entries){
-  entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('is-in'); io.unobserve(e.target); } });
-},{rootMargin:'0px 0px -8% 0px',threshold:0.01});
-els.forEach(function(el){ io.observe(el); });
-// anything already past the fold on load should never wait for a scroll
-requestAnimationFrame(function(){
-  els.forEach(function(el){ if(el.getBoundingClientRect().top<innerHeight){ el.classList.add('is-in'); io.unobserve(el);} });
+
+/* Issue guides: open the one the link points at, and copy links */
+function openTarget(){
+  var id=decodeURIComponent(location.hash.slice(1)),d=id&&document.getElementById(id);
+  if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}
+}
+if($('details.guide')){openTarget();addEventListener('hashchange',openTarget)}
+$$('[data-copy-link]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var url=location.href.split('#')[0]+'#'+b.dataset.copyLink,was=b.textContent;
+    var done=function(t){b.textContent=t;setTimeout(function(){b.textContent=was},2500)};
+    if(!navigator.clipboard)return done('Copy is not available here');
+    navigator.clipboard.writeText(url).then(function(){done('Link copied')},function(){done('Copy is not available here')});
+  });
 });
+
+/* Offline */
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register(base+'sw.js').catch(function(){});
+var bar;
+function net(){
+  if(navigator.onLine){if(bar)bar.remove();bar=null;return}
+  if(bar)return;
+  bar=document.createElement('p');bar.className='offline';bar.setAttribute('role','status');
+  bar.textContent='You are offline. Pages you have already opened still work.';document.body.append(bar);
+}
+addEventListener('online',net);addEventListener('offline',net);net();
+$$('[data-year]').forEach(function(y){y.textContent=new Date().getFullYear()});
 })();
-document.querySelectorAll('[data-embed]').forEach(box=>{const btn=box.querySelector('button');if(!btn)return;btn.addEventListener('click',()=>{const f=document.createElement('iframe');f.src=box.dataset.embed;f.title=box.dataset.embedTitle||'Embedded media';f.loading='lazy';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='encrypted-media; picture-in-picture; web-share; fullscreen';f.allowFullscreen=true;if(box.dataset.embedRatio)f.style.aspectRatio=box.dataset.embedRatio;if(box.dataset.embedHeight)f.style.height=box.dataset.embedHeight+'px';box.classList.add('is-loaded');box.replaceChildren(f);f.focus&&f.focus()})});
-const menu=document.querySelector('.menu'),nav=document.querySelector('nav');
-menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));nav.classList.toggle('open',open)});
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){menu.setAttribute('aria-expanded','false');nav.classList.remove('open')}});
-document.querySelectorAll('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
-document.querySelector('#privacy-button').addEventListener('click',()=>{document.querySelector('#guide-title').textContent='Privacy & website information';document.querySelector('#guide-body').innerHTML='<p>This website does not submit introduction forms, create accounts, process payments, or use analytics. Your draft remains in the page while it is open and is cleared when the page is reloaded.</p><p>Fonts are loaded from Google Fonts, so your browser connects to Google to display them. Every photograph on this site is served from this website itself. The hosting provider may keep standard access logs.</p><p>Environmental guides are introductory editorial content. Photographs of VGL activities are supplied by VGL Media and served from this website. The Nature and Clean energy guide-card photographs are illustrative and do not document VGL activities. Facebook and YouTube links open external platforms with their own privacy policies. This site can show a YouTube player and a Facebook page feed, but neither is requested until you select the button that loads it; once loaded, your browser connects to those platforms, which may set their own cookies. YouTube is embedded through its no-cookie domain. Organization details are drawn from the VGL Media Inc. organization profile. The email button opens your email app; sending is completed by you through your email provider.</p>';document.querySelector('#guide-dialog').showModal()});
-document.querySelector('#year').textContent=new Date().getFullYear();

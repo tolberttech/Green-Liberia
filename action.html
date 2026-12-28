@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Take action | Voices for a Green Liberia</title>
+<meta name="description" content="Make a pledge card to share, or plan a community clean-up in Liberia with a list of tools, roles, timing and safety checks.">
+<link rel="canonical" href="https://tolberttech.github.io/Green-Liberia/action.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Voices for a Green Liberia">
+<meta property="og:title" content="Take action | Voices for a Green Liberia">
+<meta property="og:description" content="Make a pledge card to share, or plan a community clean-up in Liberia with a list of tools, roles, timing and safety checks.">
+<meta property="og:url" content="https://tolberttech.github.io/Green-Liberia/action.html">
+<meta property="og:image" content="https://tolberttech.github.io/Green-Liberia/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VGL volunteers standing together beneath the words: A greener Liberia starts with our voices.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffd21a">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="archivo-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="archivo-text.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="p-action">
+<a class="skip" href="#main">Skip to content</a>
+<header class="head"><div class="wrap">
+<a class="brand" href="index.html" aria-label="Voices for a Green Liberia, home"><img src="vgl-logo-192.webp" alt="" width="192" height="192"><span>Voices for a<br>Green Liberia</span></a>
+<nav class="nav" id="nav" aria-label="Main"><a href="about.html">Who we are</a><a href="work.html">Our work</a><a href="issues.html">Issues</a><a href="environmental-hour.html">Radio</a><a href="newsroom.html">Newsroom</a><a href="gallery.html">Gallery</a><a href="partners.html">Partner</a><a href="contact.html">Contact</a><a class="btn" href="action.html" aria-current="page">Take action</a></nav>
+<button class="icon-btn" type="button" data-search hidden aria-label="Search this website"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg></button>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>Menu</button>
+</div></header>
+<main id="main">
+<section class="open pic on-sun"><div class="wrap"><div class="copy"><h1>Your street. Your move.</h1><p class="lead">Make a promise people can see, or bring your neighbors out for a morning’s work. You can do both from here.</p><div class="btns"><a class="btn" href="#clean-up">Plan a clean-up</a><a class="btn line" href="#pledge">Make a pledge card</a></div></div>
+<div><img src="cut-crew-640.webp" srcset="cut-crew-640.webp 640w, cut-crew-1086.webp 1086w" sizes="(max-width:900px) 92vw, 46vw" width="1086" height="1085" alt="VGL volunteers in green vests with shovels and brooms, gathered around an orange wheelbarrow." fetchpriority="high"></div></div></section>
+<section class="section" id="clean-up"><div class="wrap"><div class="top"><h2>Plan a clean-up</h2><p class="lead">Change the details and the plan updates. It is saved on this device only.</p></div>
+<div class="tool"><form id="plan-form">
+<label>People coming: <output id="people-n">30</output><input type="range" name="people" min="5" max="150" step="5" value="30"></label>
+<div class="field"><label>Time on site: <output id="hours-n">2 hours</output><input type="range" name="hours" min="1" max="5" step="1" value="2"></label></div>
+<div class="field"><label>Type of place<select name="site"><option value="street">Street and drains</option><option value="verge">Roadside verge</option><option value="beach">Beach or creek bank</option><option value="grounds">School or community grounds</option></select></label></div>
+<div class="field"><label>Name of the place<input name="place" maxlength="60" autocomplete="off"></label></div>
+<div class="field two"><label>Date<input type="date" name="date"></label><label>Start time<input type="time" name="start" value="08:00"></label></div>
+</form>
+<div class="plan on-mist" style="background:var(--mist)"><h3 id="plan-title">Your clean-up</h3><p id="plan-sub" aria-live="polite"></p>
+<h4>What to bring</h4><table><caption class="sr">Tools and supplies</caption><tbody id="kit"></tbody></table>
+<h4>Who does what</h4><table><caption class="sr">Roles and number of people</caption><tbody id="roles"></tbody></table>
+<h4>The day</h4><table class="times"><caption class="sr">Timetable</caption><tbody id="times"></tbody></table>
+<h4>Before you start</h4><div class="choices" id="safety" style="gap:0"><label><input type="checkbox">The community leader or owner has agreed to the clean-up</label><label><input type="checkbox">Collection of the full sacks is arranged</label><label><input type="checkbox">Everyone has gloves and closed shoes</label><label><input type="checkbox">Children work with an adult, away from traffic and sharp tools</label><label><input type="checkbox">Needles, chemicals, glass and unknown items are left for trained people</label><label><input type="checkbox">Everyone knows who the first-aider is and the nearest clinic</label></div>
+<p class="small" style="margin-top:18px">Quantities are starting estimates. Adjust them for your site and the tools you can borrow.</p>
+<div class="btns"><button class="btn" type="button" id="plan-wa">Send on WhatsApp</button><button class="btn line" type="button" id="plan-print">Print</button><button class="btn line" type="button" id="plan-copy">Copy</button></div><p class="status" id="plan-status" role="status"></p></div></div>
+<noscript><p>The planner needs JavaScript. <a href="contact.html">Contact us</a> and we can help you plan.</p></noscript></div></section>
+<section class="section on-mist" id="pledge"><div class="wrap"><div class="top"><h2>Make a pledge card</h2><p class="lead">Choose one promise you will keep. Share the picture and ask a friend to match it.</p></div>
+<div class="tool"><form id="pledge-form"><fieldset><legend class="legend">I pledge to</legend><div class="choices"><label><input type="radio" name="pledge" value="carry a reusable bag" checked>Carry a reusable bag</label><label><input type="radio" name="pledge" value="keep my drain clear">Keep my drain clear</label><label><input type="radio" name="pledge" value="stop burning plastic">Stop burning plastic</label><label><input type="radio" name="pledge" value="plant a tree and care for it">Plant a tree and care for it</label><label><input type="radio" name="pledge" value="join a clean-up">Join a clean-up</label><label><input type="radio" name="pledge" value="speak up for the mangroves">Speak up for the mangroves</label></div></fieldset>
+<div class="field"><label>Your name <span class="hint">(optional)</span><input name="who" maxlength="32" autocomplete="name"></label></div>
+<fieldset class="field"><legend class="legend">Card color</legend><div class="swatches"><label style="background:#53c793"><input type="radio" name="colour" value="wall" checked><span class="sr">Wall green</span></label><label style="background:#ffd21a"><input type="radio" name="colour" value="sun"><span class="sr">Yellow</span></label><label style="background:#1b44b4"><input type="radio" name="colour" value="sea"><span class="sr">Blue</span></label><label style="background:#0a5535"><input type="radio" name="colour" value="leaf"><span class="sr">Dark green</span></label></div></fieldset>
+<div class="btns"><button class="btn" type="button" id="card-share" hidden>Share picture</button><button class="btn" type="button" id="card-save">Save picture</button></div><p class="status" id="card-status" role="status"></p><p class="hint">The picture is made on your device. Your name is not sent to us.</p></form>
+<canvas id="card" width="1080" height="1080" role="img" aria-label="Pledge card preview"></canvas></div></div></section>
+<section class="section"><div class="wrap split mid"><h2>Tell us how it went</h2><div class="stack"><p class="lead">Send us the place, the date and what you cleared. Good work deserves to be on the record.</p><div class="btns"><a class="btn" href="contact.html?topic=cleanup#write">Report your clean-up</a><a class="btn line" href="contact.html?topic=volunteer#write">Volunteer with VGL</a></div></div></div></section>
+</main>
+<footer class="foot"><div class="wrap">
+<div class="foot-grid">
+<div><a class="brand" href="index.html"><img src="vgl-logo-192.webp" alt="" width="192" height="192" loading="lazy"><span>Voices for a<br>Green Liberia</span></a></div>
+<div><h2>Find out</h2><ul>
+<li><a href="about.html">Who we are</a></li><li><a href="work.html">Our work</a></li><li><a href="issues.html">Issue guides</a></li><li><a href="environmental-hour.html">The Environmental Hour</a></li><li><a href="newsroom.html">Newsroom</a></li><li><a href="gallery.html">Gallery</a></li></ul></div>
+<div><h2>Take part</h2><ul>
+<li><a href="action.html#pledge">Make a pledge card</a></li><li><a href="action.html#clean-up">Plan a clean-up</a></li><li><a href="contact.html?topic=story#write">Send a story idea</a></li><li><a href="contact.html?topic=volunteer#write">Volunteer</a></li><li><a href="partners.html">Partner with us</a></li></ul></div>
+<div class="plain"><h2>Contact</h2>
+<address>Technology Building, 10th Street Sinkor, Monrovia, Liberia</address>
+<a href="tel:+231770378566">+231 770 378 566</a><br><a href="tel:+231886962999">+231 886 962 999</a><br><a href="mailto:rufuscarneh@gmail.com">rufuscarneh@gmail.com</a><br>
+<a href="https://web.facebook.com/VFAGL" target="_blank" rel="noopener noreferrer">Facebook<span class="sr"> (opens in a new tab)</span></a> &nbsp; <a href="https://www.youtube.com/channel/UCInD3jOJ1oDMzSt1KrhEE4Q" target="_blank" rel="noopener noreferrer">YouTube<span class="sr"> (opens in a new tab)</span></a></div>
+</div>
+<div class="foot-end"><span>© <span data-year>2026</span> Voices for a Green Liberia (VGL) Media Inc.</span><a href="privacy.html">Privacy</a><span>Powered by <a href="https://tolbertinnovationhub.org" target="_blank" rel="noopener noreferrer">Tolbert Innovation Hub<span class="sr"> (opens in a new tab)</span></a></span></div>
+</div></footer>
+<script src="site.js"></script>
+<script src="action.js"></script>
+</body>
+</html>

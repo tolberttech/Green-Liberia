@@ -22,34 +22,11 @@ jobs:
       - name: Prepare public files
         run: |
           mkdir -p _site
-          cp index.html _site/index.html
-          cp about.html _site/about.html
-          cp partners.html _site/partners.html
-          cp environmental-hour.html _site/environmental-hour.html
-          cp gallery.html _site/gallery.html
-          cp work.html _site/work.html
-          cp newsroom.html _site/newsroom.html
-          cp contact.html _site/contact.html
-          cp 404.html _site/404.html
-          cp styles.css _site/styles.css
-          cp site.js _site/site.js
-          cp vgl-logo-192.jpg _site/
-          cp vgl-logo-96.png _site/
-          cp vgl-team-1200.jpg _site/
-          cp vgl-team-700.jpg _site/
-          cp "PROFILE Voices for a Green Liberia.docx" _site/
-          cp vgl-studio-1300.jpg _site/
-          cp vgl-studio-800.jpg _site/
-          cp vgl-community-cleanup-1300.jpg _site/
-          cp vgl-drainage-1000.jpg _site/
-          cp vgl-drainage-600.jpg _site/
-          cp vgl-forest-740.jpg _site/
-          cp vgl-forest-600.jpg _site/
-          cp vgl-solar-1000.jpg _site/
-          cp vgl-solar-600.jpg _site/
-          cp vgl-roadside-1000.jpg _site/
-          cp vgl-roadside-600.jpg _site/
-          cp vgl-gallery-*.jpg _site/
+          cp *.html *.css *.js *.webp *.jpg *.png *.woff2 *.docx sitemap.xml site.webmanifest _site/
+          # Source files that no page uses
+          rm -f _site/file_*.png _site/vgl-studio-1300.jpg
+      - name: Check that every link and file reference resolves
+        run: python3 .github/check_links.py _site
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
