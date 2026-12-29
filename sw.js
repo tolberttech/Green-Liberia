@@ -1,7 +1,7 @@
 /* Keeps visited pages readable without a connection.
    Pages, styles and scripts: network first, so edits appear at once.
    Images and fonts: cache first. Rename the cache if one is replaced under the same filename. */
-const CACHE='vgl-4';
+const CACHE='vgl-5';
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','index.html','issues.html','calendar.html','calendar.js','contact.html','styles.css','site.js','motion.js','archivo-display.woff2','archivo-text.woff2','vgl-logo-192.webp'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('vgl-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{

@@ -41,10 +41,10 @@ The website of VGL Media, Monrovia. Plain HTML, CSS and JavaScript with no build
 - Every photograph on the site shows a real VGL activity. Stock pictures and one digitally altered picture were removed in the redesign.
 
 ## Motion
-- `motion.js` runs the header color change, the home page story, the voice trace, and the step and sum sequences. The rest is CSS in the block marked "Motion".
-- Every page is complete without it. Visitors who ask their device for reduced motion get a still page, with the story as three ordinary photographs.
-- **Home page story:** each `<figure>` in the `story` section has a `data-min` value, the camera time in minutes after midnight (9:34 is 574). The times are read from the stamps on the photographs, so use real ones when changing it.
-- The voice trace runs for under five seconds and then rests, so nothing moves without end.
+- `motion.js` runs the header color change, the home page slideshow, the voice trace, and the step and sum sequences. The rest is CSS in the block marked "Motion".
+- Every page is complete without it. Visitors who ask their device for reduced motion get a still page, with the slideshow as ordinary photographs.
+- **Home page slideshow:** photographs change every five seconds (`HOLD` in `motion.js`) and visitors can pause, swipe or tap the bars. Each `<figure>` in the `story` section has a `data-min` value, the camera time in minutes after midnight (9:34 is 574). The times are read from the stamps on the photographs, so use real ones when changing it.
+- The voice trace runs for under five seconds and then rests, and the slideshow has a pause button.
 
 ## Content notes
 - Organization text comes from the VGL profile (`PROFILE Voices for a Green Liberia.docx`).
