@@ -16,6 +16,10 @@ if(menu&&nav){
 
 /* Search. Titles and keywords only; nothing leaves the page. */
 var INDEX=[
+['Home','index.html','The front page','start main'],
+['Dates to act on','calendar.html','Environmental days, with reminders','calendar events world environment day earth day'],
+['Quiz','issues.html#quiz','Six questions about Liberia’s environment','test game questions'],
+['Make a clean-up invitation','action.html#invite','A picture with your place, date and time','flyer poster invite'],
 ['Who we are','about.html','Vision, mission, founder and organization facts','about history registered monrovia'],
 ['Our ten objectives','about.html#objectives','What VGL Media was founded to do','goals aims commitments'],
 ['Rufus Divine Carneh Jr.','about.html#founder','Founder and Executive Director','leader team director'],
@@ -93,18 +97,19 @@ $$('[data-embed]').forEach(function(box){
   });
 });
 
-/* Issue guides: open the one the link points at, and copy links */
+/* Issue guides: open the one the link points at, and share links */
 function openTarget(){
   var id=decodeURIComponent(location.hash.slice(1)),d=id&&document.getElementById(id);
   if(d&&d.tagName==='DETAILS'){d.open=true;d.scrollIntoView()}
 }
 if($('details.guide')){openTarget();addEventListener('hashchange',openTarget)}
-$$('[data-copy-link]').forEach(function(b){
+$$('[data-share]').forEach(function(b){
   b.addEventListener('click',function(){
-    var url=location.href.split('#')[0]+'#'+b.dataset.copyLink,was=b.textContent;
+    var url=location.href.split(/[?#]/)[0]+'#'+b.dataset.share,was='Share this guide';
     var done=function(t){b.textContent=t;setTimeout(function(){b.textContent=was},2500)};
-    if(!navigator.clipboard)return done('Copy is not available here');
-    navigator.clipboard.writeText(url).then(function(){done('Link copied')},function(){done('Copy is not available here')});
+    if(navigator.share)return navigator.share({title:b.dataset.title,text:b.dataset.title+' in Liberia: what is happening and what you can do',url:url}).catch(function(){});
+    if(!navigator.clipboard)return done('Sharing is not available here');
+    navigator.clipboard.writeText(url).then(function(){done('Link copied')},function(){done('Sharing is not available here')});
   });
 });
 

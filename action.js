@@ -7,9 +7,10 @@ var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){retu
 var cv=$('#card'),cx=cv.getContext('2d'),pf=$('#pledge-form'),st=$('#card-status');
 var THEMES={wall:['#53c793','#08281c'],sun:['#ffd21a','#08281c'],sea:['#1b44b4','#ffffff'],leaf:['#0a5535','#ffffff']};
 var crew=new Image(),logo=new Image();
-function lines(t,max){
+function lines(t,max,g){
+  g=g||cx;
   var out=[],cur='';
-  t.split(' ').forEach(function(w){var n=cur?cur+' '+w:w;if(cx.measureText(n).width>max&&cur){out.push(cur);cur=w}else cur=n});
+  t.split(' ').forEach(function(w){var n=cur?cur+' '+w:w;if(g.measureText(n).width>max&&cur){out.push(cur);cur=w}else cur=n});
   out.push(cur);return out;
 }
 function draw(){
@@ -33,7 +34,7 @@ crew.onload=logo.onload=draw;crew.src='cut-team-1346.webp';logo.src='vgl-logo-19
 pf.addEventListener('input',draw);pf.addEventListener('submit',function(e){e.preventDefault()});
 if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('800 60px "Archivo Display"'),document.fonts.load('650 30px Archivo')]).then(draw,draw);
 draw();
-function blob(cb){try{cv.toBlob(function(b){b?cb(b):st.textContent='The picture could not be made in this browser.'},'image/png')}catch(e){st.textContent='The picture could not be made in this browser.'}}
+function blob(cb,c){try{(c||cv).toBlob(function(b){b?cb(b):st.textContent='The picture could not be made in this browser.'},'image/png')}catch(e){st.textContent='The picture could not be made in this browser.'}}
 $('#card-save').addEventListener('click',function(){blob(function(b){
   var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-green-liberia-pledge.png';document.body.append(a);a.click();a.remove();
   setTimeout(function(){URL.revokeObjectURL(a.href)},4000);st.textContent='Picture saved. Look in your downloads.';
@@ -43,6 +44,34 @@ try{if(navigator.canShare&&navigator.canShare({files:[new File([''],'a.png',{typ
 share.addEventListener('click',function(){blob(function(b){
   navigator.share({files:[new File([b],'my-green-liberia-pledge.png',{type:'image/png'})],text:'My pledge for a greener Liberia'}).catch(function(e){if(e.name!=='AbortError')st.textContent='Sharing did not work here. Save the picture instead.'});
 })});
+
+/* ---------- Invitation: reads the plan below ---------- */
+var fl=$('#flyer'),fx=fl.getContext('2d'),team=new Image(),facts={place:'',when:'',time:''};
+function fit(t,max,size,rows){var l;do{size-=4;fx.font='800 '+size+'px "Archivo Display", "Arial Narrow", sans-serif';l=lines(t,max,fx)}while((l.length>rows||l.some(function(x){return fx.measureText(x).width>max}))&&size>50);return {s:size,l:l}}
+function invite(){
+  var W=1080,H=1350,y,r;
+  fx.fillStyle='#ffd21a';fx.fillRect(0,0,W,H);fx.fillStyle='#08281c';fx.textBaseline='alphabetic';
+  r=fit(facts.place?'Let’s clean up '+facts.place:'Let’s clean up our street',W-128,176,3);y=50+r.s*.86;
+  r.l.forEach(function(l){fx.fillText(l,60,y);y+=r.s*.92});
+  y+=14;fx.font='650 44px Archivo, sans-serif';
+  [facts.when||'Date to be announced',facts.time].forEach(function(t){fx.fillText(t,64,y);y+=58});
+  fx.fillStyle='#53c793';fx.fillRect(0,1190,W,160);
+  if(team.complete&&team.naturalWidth){var h=Math.min(640,1216-y),w=h*team.naturalWidth/team.naturalHeight;fx.drawImage(team,W-w-30,1222-h,w,h)}
+  fx.fillStyle='#08281c';if(logo.complete&&logo.naturalWidth)fx.drawImage(logo,56,1226,96,96);
+  fx.font='800 42px "Archivo Display", "Arial Narrow", sans-serif';fx.fillText('Bring gloves, water and closed shoes',172,1288);
+  fl.setAttribute('aria-label','Invitation preview: Let’s clean up '+(facts.place||'our street')+'. '+(facts.when||'Date to be announced')+'. '+facts.time+'.');
+}
+team.onload=invite;team.src='cut-crew-1086.webp';logo.addEventListener('load',invite);
+if(document.fonts&&document.fonts.load)Promise.all([document.fonts.load('800 60px "Archivo Display"'),document.fonts.load('650 30px Archivo')]).then(invite,invite);
+var ist=$('#invite-status');
+$('#invite-save').addEventListener('click',function(){blob(function(b){
+  var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='clean-up-invitation.png';document.body.append(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);ist.textContent='Invitation saved. Look in your downloads.';
+},fl)});
+var ish=$('#invite-share');ish.hidden=share.hidden;
+ish.addEventListener('click',function(){blob(function(b){
+  navigator.share({files:[new File([b],'clean-up-invitation.png',{type:'image/png'})],text:'Join our clean-up'}).catch(function(e){if(e.name!=='AbortError')ist.textContent='Sharing did not work here. Save the invitation instead.'});
+},fl)});
 
 /* ---------- Clean-up planner ---------- */
 var f=$('#plan-form'),KEY='vgl-plan';
@@ -71,6 +100,7 @@ function render(save){
   var p=plan();$('#people-n').textContent=p.n;$('#hours-n').textContent=p.h===1?'1 hour':p.h+' hours';
   $('#plan-title').textContent=p.place?'Clean-up at '+p.place:'Your clean-up';
   $('#plan-sub').textContent=[nice(p.date),clock(p.s)+' to '+clock(p.end),p.n+' people'].filter(Boolean).join(', ');
+  facts={place:p.place,when:nice(p.date),time:clock(p.s)+' to '+clock(p.end)};invite();
   rows('#kit',p.kit,function(r){return r});rows('#roles',p.roles,function(r){return r});rows('#times',p.times,function(r){return [clock(r[0]),r[1]]});
   if(save)try{localStorage.setItem(KEY,JSON.stringify({people:p.n,hours:p.h,site:f.site.value,place:f.place.value,date:f.date.value,start:f.start.value,done:$$('#safety input').map(function(c){return c.checked})}))}catch(e){}
 }

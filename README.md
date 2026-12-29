@@ -8,22 +8,25 @@ The website of VGL Media, Monrovia. Plain HTML, CSS and JavaScript with no build
 | `index.html` | Home |
 | `about.html` | Mission, vision, ten objectives, organization facts |
 | `work.html` | Six areas of work and the six-step community model |
-| `issues.html` | Ten issue guides, each with a direct link such as `issues.html#flooding` |
+| `issues.html` | Ten issue guides, each with a direct link such as `issues.html#flooding`, and the quiz |
+| `calendar.html` | Thirteen environmental dates with reminders |
 | `environmental-hour.html` | The radio program |
 | `newsroom.html` | Discussions, campaigns and documented action |
 | `gallery.html` | Nine photographs with a full-screen viewer |
 | `partners.html` | Partnership |
-| `action.html` | Clean-up planner and pledge card maker |
+| `action.html` | Clean-up planner, invitation maker and pledge card maker |
 | `contact.html` | Contact details and message form |
 | `privacy.html`, `404.html` | Privacy, and the page shown for a wrong address |
 
-`styles.css`, `site.js` and `motion.js` are shared by every page. `action.js`, `contact.js` and `gallery.js` belong to one page each. `sw.js` keeps visited pages readable offline.
+`styles.css`, `site.js` and `motion.js` are shared by every page. `action.js`, `contact.js`, `gallery.js` and `quiz.js` belong to one page each. `calendar.js` runs the calendar page and the "next date" on the home page. `sw.js` keeps visited pages readable offline.
 
 ## Publish
-Actions > **Publish VGL Media website** > Run workflow. It is manual so that content can be reviewed first. The workflow copies every page and asset, and stops if any internal link is broken. To run the same check yourself: `python3 .github/check_links.py .`
+**Merging to `main` publishes the site automatically**, because Settings > Pages > Source is set to deploy from the branch. To make publishing manual, change Source to GitHub Actions, then use Actions > **Publish VGL Media website** > Run workflow. That workflow copies every page and asset, and stops if any internal link is broken. To run the same check yourself: `python3 .github/check_links.py .`
 
 ## Common edits
 - **Broadcast times:** replace the text in the `id="schedule"` section of `environmental-hour.html`.
+- **Quiz:** questions are in `quiz.js`, correct answer first. Keep them matched to the figures in `issues.html`.
+- **Calendar date:** change it in both `calendar.html` and the list at the top of `calendar.js`.
 - **New video:** copy one `<li>` in the `vids` list in `newsroom.html` and `index.html`.
 - **New photograph:** add 800 and 1400 pixel wide WebP versions, then copy a `<figure>` in `gallery.html`.
 - **New page:** copy an existing one, add it to the footer and `sitemap.xml`, and add a line to `INDEX` in `site.js` so that search finds it.
